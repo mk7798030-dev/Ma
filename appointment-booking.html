@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fold — Book a Chair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1c1b19;
+    --ivory: #f3eee4;
+    --paper: #ece5d5;
+    --barber-red: #a13634;
+    --brass: #a6874f;
+    --forest: #35503e;
+    --line: #d8cfbe;
+    --line-dark: #3a3833;
+  }
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  .wrap{ max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  /* ===== Hero ===== */
+  .hero{
+    background: var(--ink);
+    color: var(--ivory);
+    padding: 64px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap{
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 18px;
+  }
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(38px, 5.2vw, 62px);
+    line-height: 1.02;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  h1 em{
+    font-style: italic;
+    font-weight: 600;
+    color: var(--brass);
+  }
+  .hero p{
+    font-size: 17px;
+    color: #cfc8ba;
+    max-width: 40ch;
+    margin: 0 0 28px;
+  }
+  .hero-cta{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--barber-red);
+    color: var(--ivory);
+    border: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 22px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .hero-cta:hover{ background: #8c2c2a; transform: translateY(-1px); }
+  .hero-cta:focus-visible{ outline: 3px solid var(--brass); outline-offset: 3px; }
+
+  /* ticket stub signature element */
+  .ticket{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    position: relative;
+    padding: 22px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    transform: rotate(2deg);
+  }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    width:18px; height:18px;
+    background: var(--ink);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ticket::before{ left:-9px; }
+  .ticket::after{ right:-9px; }
+  .ticket .perf{
+    border-top: 2px dashed var(--line-dark);
+    margin: 14px 0;
+  }
+  .ticket .tno{ font-size: 12px; letter-spacing: 0.08em; color: #6b6456; }
+  .ticket .tlabel{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8272; margin-top: 10px; }
+  .ticket .tval{ font-size: 20px; font-weight: 500; margin-top: 2px; }
+  .ticket .stamp{
+    position: absolute;
+    top: 16px; right: 16px;
+    border: 2px solid var(--barber-red);
+    color: var(--barber-red);
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 50%;
+    transform: rotate(8deg);
+    opacity: 0.85;
+  }
+
+  /* ===== Sections ===== */
+  section{ padding: 56px 0; }
+  .section-head{ margin-bottom: 30px; }
+  .kicker{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 8px;
+  }
+  h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 30px;
+    margin: 0;
+  }
+
+  /* services as ledger lines */
+  .services{ border-top: 1px solid var(--line); }
+  .service-row{
+    display: grid;
+    grid-template-columns: 24px 1fr auto auto;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .service-row input{ accent-color: var(--barber-red); width: 18px; height: 18px; }
+  .service-name{ font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; }
+  .service-desc{ font-size: 13px; color: #6b6456; margin-top: 2px; }
+  .service-dur{ font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8a8272; white-space: nowrap; }
+  .service-price{ font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .service-row.selected{ background: rgba(161,54,52,0.06); }
+
+  /* date tabs */
+  .date-tabs{
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 22px;
+  }
+  .date-tab{
+    font-family: 'IBM Plex Mono', monospace;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 68px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .date-tab .dow{ font-size: 11px; text-transform: uppercase; color: #8a8272; display:block; }
+  .date-tab .dnum{ font-size: 17px; font-weight: 500; display:block; margin-top:2px; }
+  .date-tab.active{ border-color: var(--barber-red); background: var(--barber-red); color: var(--ivory); }
+  .date-tab.active .dow{ color: #e8c9c7; }
+  .date-tab:focus-visible{ outline: 3px solid var(--brass); outline-offset: 2px; }
+
+  .slot-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+  }
+  .slot{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .slot:hover{ border-color: var(--brass); }
+  .slot.selected{ background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .slot.taken{
+    background: transparent;
+    color: #b7ae9c;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+  .slot:focus-visible{ outline: 3px solid var(--brass); outline-offset: 2px; }
+
+  /* form */
+  .form-panel{
+    background: var(--ink);
+    color: var(--ivory);
+    border-radius: 8px;
+    padding: 36px;
+    margin-top: 10px;
+  }
+  .form-panel h2{ color: var(--ivory); }
+  .form-panel .kicker{ color: var(--brass); }
+  .field{ margin-bottom: 18px; }
+  label{
+    display:block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #b7b0a1;
+    margin-bottom: 6px;
+  }
+  input[type=text], input[type=tel], textarea{
+    width: 100%;
+    background: #2a2823;
+    border: 1px solid #45423a;
+    border-radius: 4px;
+    color: var(--ivory);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+  input:focus, textarea:focus{ outline: 2px solid var(--brass); border-color: var(--brass); }
+  textarea{ resize: vertical; min-height: 70px; }
+  .summary-line{
+    display:flex; justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid #3a3833;
+  }
+  .submit-btn{
+    margin-top: 22px;
+    width: 100%;
+    background: var(--barber-red);
+    color: var(--ivory);
+    border: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .submit-btn:hover{ background: #8c2c2a; }
+  .submit-btn:disabled{ background: #5c5750; cursor: not-allowed; }
+  .submit-btn:focus-visible{ outline: 3px solid var(--brass); outline-offset: 3px; }
+  .error-msg{ color: #e39a97; font-size: 13px; margin-top: -8px; margin-bottom: 14px; font-family: 'IBM Plex Mono', monospace; }
+
+  /* confirmation ticket */
+  .confirm-wrap{ display:flex; justify-content:center; padding: 20px 0 10px; }
+  .confirm-ticket{
+    background: var(--paper);
+    border-radius: 8px;
+    max-width: 380px;
+    width: 100%;
+    padding: 28px 26px;
+    font-family: 'IBM Plex Mono', monospace;
+    position: relative;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+  }
+  .confirm-ticket .stamp{ position: static; display:inline-block; margin-bottom: 14px; }
+  .confirm-ticket .ct-name{ font-family:'Fraunces', serif; font-weight:600; font-size: 22px; margin: 4px 0 2px; }
+  .confirm-ticket .ct-row{ display:flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--line-dark); font-size: 14px; }
+  .confirm-ticket .ct-row:last-of-type{ border-bottom: none; }
+  .again-btn{
+    margin-top: 20px;
+    background: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #8a8272;
+    text-align: center;
+  }
+
+  .loading-note{ font-family:'IBM Plex Mono', monospace; font-size: 13px; color:#8a8272; }
+
+  @media (max-width: 760px){
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .ticket{ transform: rotate(0); max-width: 280px; }
+    .service-row{ grid-template-columns: 20px 1fr auto; }
+    .service-dur{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-cta{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">The Fold — Barber &amp; Grooming Studio</p>
+      <h1>Book the chair,<br><em>not the wait.</em></h1>
+      <p>Pick a service, find an open slot, and you're on the ledger. No calls, no back-and-forth — just a stub with your name on it.</p>
+      <button class="hero-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Reserve a slot ↓</button>
+    </div>
+    <div class="ticket">
+      <div class="stamp">RSVP'D</div>
+      <p class="tno">TICKET NO. 041</p>
+      <p class="tlabel">Guest</p>
+      <p class="tval">Open Slot</p>
+      <div class="perf"></div>
+      <p class="tlabel">Chair Time</p>
+      <p class="tval">This could be yours</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="booking">
+    <div class="section-head">
+      <p class="kicker">Step One</p>
+      <h2>Choose your service</h2>
+    </div>
+    <div class="services" id="serviceList"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="kicker">Step Two</p>
+      <h2>Pick a day and time</h2>
+    </div>
+    <div class="date-tabs" id="dateTabs"></div>
+    <div class="slot-grid" id="slotGrid"></div>
+    <p class="loading-note" id="slotLoading">Loading the ledger…</p>
+  </section>
+
+  <section>
+    <div class="form-panel">
+      <p class="kicker">Step Three</p>
+      <h2>Your details</h2>
+
+      <div id="formArea">
+        <div class="field">
+          <label for="custName">Name</label>
+          <input type="text" id="custName" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="custPhone">Phone</label>
+          <input type="tel" id="custPhone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="custNote">Notes (optional)</label>
+          <textarea id="custNote" placeholder="Anything the barber should know"></textarea>
+        </div>
+
+        <div class="summary-line"><span>Service</span><span id="sumService">—</span></div>
+        <div class="summary-line"><span>Date &amp; time</span><span id="sumTime">—</span></div>
+        <div class="summary-line"><span>Price</span><span id="sumPrice">—</span></div>
+
+        <p class="error-msg" id="errMsg" style="display:none;"></p>
+
+        <button class="submit-btn" id="submitBtn">Reserve the chair</button>
+      </div>
+
+      <div id="confirmArea" style="display:none;"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>The Fold · Open Tue–Sun, 9:00–18:00 · Bookings stored for this studio's shared ledger</footer>
+
+<script>
+(function(){
+  const SERVICES = [
+    { id: 'cut',    name: 'Classic Cut',        desc: 'Scissor or clipper cut, wash, style', dur: 30, price: 35 },
+    { id: 'beard',  name: 'Beard Trim & Shape',  desc: 'Hot towel, trim, line-up',            dur: 20, price: 22 },
+    { id: 'combo',  name: 'Cut & Beard Combo',   desc: 'Full service, wash included',         dur: 50, price: 52 },
+    { id: 'kids',   name: 'Kids Cut (12 & under)', desc: 'Quick, easy, patient',               dur: 25, price: 20 },
+  ];
+  const HOURS = ['9:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+
+  let selectedService = null;
+  let selectedDate = null; // ISO yyyy-mm-dd
+  let selectedTime = null;
+  let bookedSet = new Set(); // "date|time"
+
+  const dow = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function nextDays(n){
+    const out = [];
+    const today = new Date();
+    for(let i=0;i<n;i++){
+      const d = new Date(today);
+      d.setDate(today.getDate()+i);
+      out.push(d);
+    }
+    return out;
+  }
+  function isoDate(d){
+    return d.toISOString().slice(0,10);
+  }
+
+  // ---- render services ----
+  function renderServices(){
+    const el = document.getElementById('serviceList');
+    el.innerHTML = '';
+    SERVICES.forEach(s => {
+      const row = document.createElement('div');
+      row.className = 'service-row';
+      row.setAttribute('role','radio');
+      row.setAttribute('tabindex','0');
+      row.innerHTML = `
+        <input type="radio" name="svc" id="svc-${s.id}" ${selectedService===s.id?'checked':''}>
+        <div>
+          <div class="service-name">${s.name}</div>
+          <div class="service-desc">${s.desc}</div>
+        </div>
+        <div class="service-dur">${s.dur} min</div>
+        <div class="service-price">$${s.price.toFixed(2)}</div>
+      `;
+      if(selectedService===s.id) row.classList.add('selected');
+      row.addEventListener('click', () => { selectedService = s.id; renderServices(); updateSummary(); });
+      row.addEventListener('keydown', (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectedService = s.id; renderServices(); updateSummary(); }});
+      el.appendChild(row);
+    });
+  }
+
+  // ---- render date tabs ----
+  function renderDateTabs(){
+    const el = document.getElementById('dateTabs');
+    el.innerHTML = '';
+    const days = nextDays(10).filter(d => d.getDay() !== 1); // studio closed Mondays
+    days.slice(0,8).forEach(d => {
+      const iso = isoDate(d);
+      if(!selectedDate) selectedDate = iso;
+      const btn = document.createElement('button');
+      btn.className = 'date-tab' + (selectedDate===iso ? ' active' : '');
+      btn.innerHTML = `<span class="dow">${dow[d.getDay()]}</span><span class="dnum">${d.getDate()}</span>`;
+      btn.addEventListener('click', () => { selectedDate = iso; selectedTime = null; renderDateTabs(); loadSlots(); updateSummary(); });
+      el.appendChild(btn);
+    });
+  }
+
+  // ---- slots ----
+  async function loadSlots(){
+    const loading = document.getElementById('slotLoading');
+    loading.style.display = 'block';
+    try {
+      const key = 'booked:' + selectedDate;
+      let taken = [];
+      try {
+        const res = await window.storage.get(key, true);
+        if(res && res.value) taken = JSON.parse(res.value);
+      } catch(e) { taken = []; }
+      bookedSet = new Set(taken);
+    } catch(e){
+      bookedSet = new Set();
+    }
+    loading.style.display = 'none';
+    renderSlots();
+  }
+
+  function renderSlots(){
+    const el = document.getElementById('slotGrid');
+    el.innerHTML = '';
+    HOURS.forEach(t => {
+      const key = t;
+      const taken = bookedSet.has(key);
+      const div = document.createElement('div');
+      div.className = 'slot' + (taken ? ' taken' : (selectedTime===t ? ' selected' : ''));
+      div.textContent = t;
+      div.setAttribute('tabindex', taken ? '-1' : '0');
+      if(!taken){
+        div.addEventListener('click', () => { selectedTime = t; renderSlots(); updateSummary(); });
+        div.addEventListener('keydown', (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectedTime = t; renderSlots(); updateSummary(); }});
+      }
+      el.appendChild(div);
+    });
+  }
+
+  function updateSummary(){
+    const svc = SERVICES.find(s => s.id === selectedService);
+    document.getElementById('sumService').textContent = svc ? svc.name : '—';
+    document.getElementById('sumPrice').textContent = svc ? '$'+svc.price.toFixed(2) : '—';
+    document.getElementById('sumTime').textContent = (selectedDate && selectedTime) ? formatDateTime(selectedDate, selectedTime) : '—';
+  }
+
+  function formatDateTime(iso, time){
+    const d = new Date(iso + 'T00:00:00');
+    const opts = { weekday: 'short', month: 'short', day: 'numeric' };
+    return d.toLocaleDateString(undefined, opts) + ' · ' + time;
+  }
+
+  function showError(msg){
+    const e = document.getElementById('errMsg');
+    e.textContent = msg;
+    e.style.display = msg ? 'block' : 'none';
+  }
+
+  async function submitBooking(){
+    showError('');
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+
+    if(!selectedService){ showError('Pick a service first.'); return; }
+    if(!selectedDate || !selectedTime){ showError('Pick a day and time.'); return; }
+    if(!name){ showError('Enter your name.'); return; }
+    if(!phone){ showError('Enter a phone number.'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Reserving…';
+
+    try {
+      // re-check availability right before writing (best-effort, last-write-wins)
+      const key = 'booked:' + selectedDate;
+      let taken = [];
+      try {
+        const res = await window.storage.get(key, true);
+        if(res && res.value) taken = JSON.parse(res.value);
+      } catch(e) { taken = []; }
+
+      if(taken.includes(selectedTime)){
+        showError('That slot was just taken — pick another.');
+        btn.disabled = false;
+        btn.textContent = 'Reserve the chair';
+        bookedSet = new Set(taken);
+        renderSlots();
+        return;
+      }
+
+      taken.push(selectedTime);
+      await window.storage.set(key, JSON.stringify(taken), true);
+
+      const apptKey = 'appt:' + selectedDate + ':' + selectedTime;
+      const svc = SERVICES.find(s => s.id === selectedService);
+      const record = {
+        name, phone, note,
+        service: svc.name,
+        price: svc.price,
+        date: selectedDate,
+        time: selectedTime,
+        ticketNo: Math.floor(100 + Math.random()*899)
+      };
+      await window.storage.set(apptKey, JSON.stringify(record), true);
+
+      renderConfirmation(record);
+    } catch(err){
+      showError('Something went wrong saving your booking. Please try again.');
+      btn.disabled = false;
+      btn.textContent = 'Reserve the chair';
+    }
+  }
+
+  function renderConfirmation(record){
+    document.getElementById('formArea').style.display = 'none';
+    const area = document.getElementById('confirmArea');
+    area.style.display = 'block';
+    area.innerHTML = `
+      <div class="confirm-wrap">
+        <div class="confirm-ticket">
+          <div class="stamp">CONFIRMED</div>
+          <p class="tno">TICKET NO. ${record.ticketNo}</p>
+          <div class="ct-name">${escapeHtml(record.name)}</div>
+          <div class="ct-row"><span>Service</span><span>${escapeHtml(record.service)}</span></div>
+          <div class="ct-row"><span>When</span><span>${formatDateTime(record.date, record.time)}</span></div>
+          <div class="ct-row"><span>Price</span><span>$${record.price.toFixed(2)}</span></div>
+          <div class="ct-row"><span>Phone</span><span>${escapeHtml(record.phone)}</span></div>
+          <button class="again-btn" id="bookAnotherBtn">Book another slot</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('bookAnotherBtn').addEventListener('click', resetForm);
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function resetForm(){
+    selectedTime = null;
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    document.getElementById('custNote').value = '';
+    document.getElementById('formArea').style.display = 'block';
+    document.getElementById('confirmArea').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('submitBtn').textContent = 'Reserve the chair';
+    showError('');
+    updateSummary();
+    loadSlots();
+  }
+
+  document.getElementById('submitBtn').addEventListener('click', submitBooking);
+
+  renderServices();
+  renderDateTabs();
+  loadSlots();
+  updateSummary();
+})();
+</script>
+
+</body>
+</html>
